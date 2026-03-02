@@ -1,0 +1,15 @@
+services:
+  factorio:
+    image: factoriotools/factorio:2.0
+    ports:
+      - "${GAME_PORT:-34197}:34197/udp"
+      - "${RCON_PORT:-27015}:27015/tcp"
+    volumes:
+      - ./data/saves:/factorio/saves
+      - ./data/config:/factorio/config
+      - ./mods:/factorio/mods
+    environment:
+      - SAVE_NAME=claudtorio
+      - GENERATE_NEW_SAVE=true
+      - LOAD_LATEST_SAVE=true
+    restart: unless-stopped
